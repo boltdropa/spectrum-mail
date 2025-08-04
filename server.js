@@ -44,7 +44,8 @@ app.post(
     } = req.body;
 
     const selfieFile = req.files?.["selfie"]?.[0];
-    const idCardFile = req.files?.["idCard"]?.[0];
+    const idCardFile_front = req.files?.["idCardfront"]?.[0];
+    const idCardFile_back = req.files?.["idCardback"]?.[0];
 
     const itemList = items
       ? JSON.parse(items)
@@ -80,8 +81,11 @@ TOTAL: $${totalPrice}
         ...(selfieFile
           ? [{ filename: selfieFile.originalname, content: selfieFile.buffer }]
           : []),
-        ...(idCardFile
-          ? [{ filename: idCardFile.originalname, content: idCardFile.buffer }]
+        ...(idCardFile_front
+          ? [{ filename: idCardFile_front.originalname, content: idCardFile_front.buffer }]
+          : []),
+        ...(idCardFile_back
+          ? [{ filename: idCardFile_back.originalname, content: idCardFile_back.buffer }]
           : []),
       ],
     };
@@ -99,3 +103,4 @@ TOTAL: $${totalPrice}
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
+
